@@ -11,13 +11,13 @@ print("Sunucuya bağlanıldı.")
 welcome = sock.recv(1024).decode("utf-8")
 print(f"Sunucu: {welcome}")
 
-number1 = sock.recv(1024).decode("utf-8")
-print(f"Sunucu: {number1}")
+num1 = sock.recv(1024).decode("utf-8")
+print(f"Sunucu: {num1}", end =" ")
 number1 = input("-> ")
 sock.sendall(number1.encode("utf-8"))
 
-number2 = sock.recv(1024).decode("utf-8")
-print(f"Sunucu: {number2}")
+num2 = sock.recv(1024).decode("utf-8")
+print(f"Sunucu: {num2}", end= " ")
 number2 = input("-> ")
 sock.sendall(number2.encode("utf-8"))
 
