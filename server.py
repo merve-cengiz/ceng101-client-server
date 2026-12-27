@@ -12,10 +12,12 @@ conn, addr = server.accept()
 print(f"Bağlantı geldi: {addr}")
 
 conn.sendall("1. Sayı: ".encode("utf-8"))
-number1 = float(conn.recv(1024).decode("utf-8").strip())
+num1 = conn.recv(1024).decode("utf-8").strip()
+number1 = float(num1)
 
 conn.sendall("2. Sayı: ".encode("utf-8"))
-number2 = float(conn.recv(1024).decode("utf-8").strip())
+num2 = conn.recv(1024).decode("utf-8").strip()
+number2 = float(num2)
 
 toplam = number1 + number2
 print(f"Gelen sayılar: {number1} ve {number2} -> Sonuç: {toplam}")
